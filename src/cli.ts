@@ -108,7 +108,7 @@ async function ensureReadmeHint(targetDir: string): Promise<void> {
 
 function showWelcomeBanner(): void {
   const title = `${ANSI.bold}${ANSI.yellow}PM-Flow${ANSI.reset}`;
-  const line = `${ANSI.magenta}========================================${ANSI.reset}`;
+  const line = `${ANSI.magenta}==============================================================${ANSI.reset}`;
   console.log(`\n${line}`);
   console.log(`${ANSI.bold}${ANSI.cyan}██████  ███    ███       ███████ ██       ██████  ██     ██${ANSI.reset}`);
   console.log(`${ANSI.bold}${ANSI.cyan}██   ██ ████  ████       ██      ██      ██    ██ ██     ██${ANSI.reset}`);
@@ -117,6 +117,7 @@ function showWelcomeBanner(): void {
   console.log(`${ANSI.bold}${ANSI.cyan}██      ██      ██       ██      ███████  ██████   ███ ███ ${ANSI.reset}`);
   console.log(`${line}`);
   console.log(`${title} ${ANSI.bold}${ANSI.green}Product Management workflow bootstrapper${ANSI.reset}\n`);
+  console.log(`${ANSI.dim}Contact: a@kulaginpro.ru${ANSI.reset}\n`);
 }
 
 async function askForInitialization(targetDir: string): Promise<boolean> {
