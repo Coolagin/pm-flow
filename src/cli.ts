@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 import { cp, mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
-import { stdin as input, stdout as output } from "node:process";
+import { select } from "@inquirer/prompts";
 
 type CliOptions = {
   target: string;
@@ -73,7 +72,8 @@ async function copyItem(templateRoot: string, destinationRoot: string, item: str
   const to = path.join(destinationRoot, item);
 
   if (!force && (await exists(to))) {
-    throw new Error(`Target already contains "${item}". Re-run with --force to overwrite.`);
+    console.log(`${ANSI.dim}Skip "${item}" (already exists). Use --force to overwrite.${ANSI.reset}`);
+    return;
   }
 
   await cp(from, to, {
@@ -120,17 +120,20 @@ function showWelcomeBanner(): void {
   console.log(`${ANSI.dim}Contact: a@kulaginpro.ru${ANSI.reset}\n`);
 }
 
-async function askForInitialization(targetDir: string): Promise<boolean> {
-  const rl = createInterface({ input, output });
-  try {
-    const answer = await rl.question(
-      `${ANSI.bold}Инициализировать структуру PM-Flow в "${targetDir}"?${ANSI.reset} ${ANSI.dim}(Y/n)${ANSI.reset} `
-    );
-    const normalized = answer.trim().toLowerCase();
-    return normalized === "" || normalized === "y" || normalized === "yes" || normalized === "д" || normalized === "да";
-  } finally {
-    rl.close();
-  }
+async function selectInitializationAction(targetDir: string): Promise<"cursor" | "exit"> {
+  return select<"cursor" | "exit">({
+    message: `Выберите действие для "${targetDir}"`,
+    choices: [
+      {
+        name: `${ANSI.bold}Cursor${ANSI.reset} - Инициализировать структуру PM-Flow`,
+        value: "cursor"
+      },
+      {
+        name: `${ANSI.bold}Exit${ANSI.reset} - Выйти без изменений`,
+        value: "exit"
+      }
+    ]
+  });
 }
 
 async function run(): Promise<void> {
@@ -138,8 +141,8 @@ async function run(): Promise<void> {
   const cwd = process.cwd();
   const targetDir = path.resolve(cwd, options.target);
   showWelcomeBanner();
-  const shouldInit = await askForInitialization(targetDir);
-  if (!shouldInit) {
+  const action = await selectInitializationAction(targetDir);
+  if (action === "exit") {
     console.log(`\n${ANSI.dim}Инициализация отменена пользователем.${ANSI.reset}\n`);
     return;
   }
