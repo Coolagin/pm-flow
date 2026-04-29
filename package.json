@@ -1,0 +1,35 @@
+{
+  "name": "create-pm-flow",
+  "version": "0.1.0",
+  "description": "Bootstrap PM/PjM multi-agent workflow in any project.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-pm-flow": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "scripts": {
+    "build": "tsup src/cli.ts --format esm --out-dir dist --clean",
+    "dev": "tsx src/cli.ts",
+    "check": "tsc --noEmit"
+  },
+  "keywords": [
+    "pm",
+    "project-management",
+    "product-management",
+    "cursor",
+    "scaffold"
+  ],
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsup": "^8.5.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
