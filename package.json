@@ -1,6 +1,6 @@
 {
   "name": "create-pm-flow",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bootstrap PM/PjM multi-agent workflow in any project.",
   "license": "MIT",
   "type": "module",
