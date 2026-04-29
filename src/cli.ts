@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { cp, mkdir, readFile, stat, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { select } from "@inquirer/prompts";
@@ -9,7 +9,7 @@ type CliOptions = {
   force: boolean;
 };
 
-const SOURCE_ITEMS = [".cursor", "docs", "AGENTS.md"];
+const SOURCE_ITEMS = [".cursor", "docs", "AGENTS.md", "PM_FlowReadme.md"];
 const ANSI = {
   reset: "\x1b[0m",
   bold: "\x1b[1m",
@@ -83,29 +83,6 @@ async function copyItem(templateRoot: string, destinationRoot: string, item: str
   });
 }
 
-async function ensureReadmeHint(targetDir: string): Promise<void> {
-  const notePath = path.join(targetDir, "PM_FLOW.md");
-  if (await exists(notePath)) {
-    return;
-  }
-
-  const note = [
-    "# PM Flow",
-    "",
-    "Installed via `create-pm-flow`.",
-    "",
-    "Start in Cursor chat:",
-    "- `/pm-onboard`",
-    "- `/pm-start`",
-    "- `/pm-concept`",
-    "- `/pm-roadmap`",
-    "- `/pm-tasks phase-1`",
-    "- `/pm-status`"
-  ].join("\n");
-
-  await writeFile(notePath, note, "utf8");
-}
-
 function showWelcomeBanner(): void {
   const title = `${ANSI.bold}${ANSI.yellow}PM-Flow${ANSI.reset}`;
   const line = `${ANSI.magenta}==============================================================${ANSI.reset}`;
@@ -161,8 +138,6 @@ async function run(): Promise<void> {
   for (const item of SOURCE_ITEMS) {
     await copyItem(templateRoot, targetDir, item, options.force);
   }
-
-  await ensureReadmeHint(targetDir);
 
   console.log(`\n${ANSI.green}${ANSI.bold}PM Flow initialized in: ${targetDir}${ANSI.reset}`);
   console.log("Next steps:");

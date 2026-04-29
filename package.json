@@ -13,6 +13,7 @@
   ],
   "scripts": {
     "build": "tsup src/cli.ts --format esm --out-dir dist --clean",
+    "prepublishOnly": "npm run build",
     "dev": "tsx src/cli.ts",
     "check": "tsc --noEmit"
   },
